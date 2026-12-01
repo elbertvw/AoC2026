@@ -7,6 +7,7 @@ import static nl.elbertvw.aoc.util.Timer.timed;
 class Main {
 
     static void main(String[] args) {
-        IO.println(timed("Day one", Day1::solve));
+        String firstProblemSolution = timed("Day one", Day1::solveFirstProblem);
+        IO.println(firstProblemSolution);
     }
 }
