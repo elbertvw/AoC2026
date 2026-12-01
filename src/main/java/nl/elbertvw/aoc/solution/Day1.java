@@ -26,6 +26,18 @@ public class Day1 {
     }
 
     public static String solveSecondProblem() {
-        return "TODO";
+        List<String> input = loadInput("input/input1");
+
+        Map<String, Long> groupedByCount = input.stream()
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+        int result = groupedByCount.entrySet().stream()
+                .sorted(Map.Entry.<String, Long>comparingByValue())
+                .limit(3)
+                .map(Map.Entry::getKey)
+                .mapToInt(Integer::parseInt)
+                .reduce(1, (a, b) -> a * b);
+
+        return "" + result;
     }
 }

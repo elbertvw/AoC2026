@@ -2,12 +2,13 @@ package nl.elbertvw.aoc;
 
 import nl.elbertvw.aoc.solution.Day1;
 
-import static nl.elbertvw.aoc.util.Timer.timed;
+import static nl.elbertvw.aoc.util.TimedLogger.logTimedResult;
 
 class Main {
 
     static void main(String[] args) {
-        String firstProblemSolution = timed("Day one", Day1::solveFirstProblem);
-        IO.println(firstProblemSolution);
+        // Day one
+        logTimedResult("1.1", Day1::solveFirstProblem);
+        logTimedResult("1.2", Day1::solveSecondProblem);
     }
 }
