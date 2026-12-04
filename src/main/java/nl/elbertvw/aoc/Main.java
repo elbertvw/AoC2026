@@ -1,7 +1,6 @@
 package nl.elbertvw.aoc;
 
-import nl.elbertvw.aoc.solution.Day1;
-import nl.elbertvw.aoc.solution.Day2;
+import nl.elbertvw.aoc.solution.*;
 
 import static nl.elbertvw.aoc.util.TimedLogger.logTimedResult;
 
@@ -13,7 +12,11 @@ class Main {
 //        logTimedResult("1.2", Day1::solveSecondProblem);
 
         // Day two
-        logTimedResult("2.1", Day2::solveFirstProblem);
-        logTimedResult("2.2", Day2::solveSecondProblem);
+//        logTimedResult("2.1", Day2::solveFirstProblem);
+//        logTimedResult("2.2", Day2::solveSecondProblem);
+
+        // Day three
+        logTimedResult("3.1", Day3::solveFirstProblem);
+//        logTimedResult("3.2", Day3::solveSecondProblem);
     }
 }
