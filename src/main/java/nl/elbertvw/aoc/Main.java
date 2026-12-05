@@ -17,6 +17,6 @@ class Main {
 
         // Day three
         logTimedResult("3.1", Day3::solveFirstProblem);
-//        logTimedResult("3.2", Day3::solveSecondProblem);
+        logTimedResult("3.2", Day3::solveSecondProblem);
     }
 }
