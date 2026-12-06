@@ -12,38 +12,38 @@ import static nl.elbertvw.aoc.util.InputLoader.loadInput;
 
 public class Day3 {
 
-    private static final char[][] input = loadInput("input/input3")
+    private static final char[][] INPUT = loadInput("input/input3")
             .stream().map(String::toCharArray)
             .toArray(char[][]::new);
-    private static final int len = input.length;
+    private static final int LEN = INPUT.length;
 
     private static final char GROUND = '.';
 
     public static String solveFirstProblem() {
         List<Rectangle.Double> squares = new ArrayList<>();
 
-        for (int topY = 0; topY < len; topY++) {
-            for (int leftX = 0; leftX < len; leftX++) {
+        for (int topY = 0; topY < LEN; topY++) {
+            for (int leftX = 0; leftX < LEN; leftX++) {
                 // Top left corner check.
-                char leftChar = input[topY][leftX];
+                char leftChar = INPUT[topY][leftX];
                 if (leftChar == GROUND) continue;
 
                 // Check to the right of the leftX char.
-                for (int rightX = leftX + 1; rightX < len; rightX++) {
+                for (int rightX = leftX + 1; rightX < LEN; rightX++) {
                     // Top right corner check.
-                    char rightChar = input[topY][rightX];
+                    char rightChar = INPUT[topY][rightX];
                     if (rightChar == GROUND) continue;
 
                     int sideLength = rightX - leftX;
                     int bottomY = topY + sideLength;
-                    if (bottomY >= len) continue;
+                    if (bottomY >= LEN) continue;
 
                     // Bottom left corner check.
-                    char bottomLeftChar = input[bottomY][leftX];
+                    char bottomLeftChar = INPUT[bottomY][leftX];
                     if (bottomLeftChar == GROUND) continue;
 
                     // Bottom right corner check.
-                    char bottomRightChar = input[bottomY][rightX];
+                    char bottomRightChar = INPUT[bottomY][rightX];
                     if (bottomRightChar == GROUND) continue;
 
                     // If we've reached this point, all corners of the square contain a tree.
@@ -59,20 +59,20 @@ public class Day3 {
         List<Square> squares = new ArrayList<>();
 
         // We need to touch every x and y on every line, so start iterating through the Y-axis, the lines
-        for (int currentY = 0; currentY < len; currentY++) {
+        for (int currentY = 0; currentY < LEN; currentY++) {
 
             // Iterate through each x of each line; compare each coord with following coords top-left to bottom-right
-            for (int currentX = 0; currentX < len; currentX++) {
-                char leftChar = input[currentY][currentX];
+            for (int currentX = 0; currentX < LEN; currentX++) {
+                char leftChar = INPUT[currentY][currentX];
                 if (leftChar == GROUND) continue;
 
                 // Start iterating through all Y-lines following the current coord
-                for (int toCheckY = currentY; toCheckY < len; toCheckY++) {
+                for (int toCheckY = currentY; toCheckY < LEN; toCheckY++) {
                     int toCheckXStart = (toCheckY == currentY) ? currentX + 1 : 0;
 
                     // ... and for each of those lines, check each x.
-                    for (int toCheckX = toCheckXStart; toCheckX < len; toCheckX++) {
-                        char toCheckChar = input[toCheckY][toCheckX];
+                    for (int toCheckX = toCheckXStart; toCheckX < LEN; toCheckX++) {
+                        char toCheckChar = INPUT[toCheckY][toCheckX];
                         if (toCheckChar == GROUND) continue;
 
                         // Given line from first to second found corners, check all corners of the potential square
@@ -139,11 +139,11 @@ public class Day3 {
     }
 
     private static boolean coordIsOutOfBounds(Point2D point) {
-        return point.getX() < 0 || point.getX() >= len || point.getY() < 0 || point.getY() >= len;
+        return point.getX() < 0 || point.getX() >= LEN || point.getY() < 0 || point.getY() >= LEN;
     }
 
     private static boolean coordHasNoTree(Point2D coord) {
-        return input[(int) coord.getY()][(int) coord.getX()] == GROUND;
+        return INPUT[(int) coord.getY()][(int) coord.getX()] == GROUND;
     }
 
     private static boolean isDuplicateSquare(List<Square> foundSquares, Square candidate) {

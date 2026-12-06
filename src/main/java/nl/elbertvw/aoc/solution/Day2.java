@@ -8,7 +8,7 @@ import static nl.elbertvw.aoc.util.InputLoader.loadInput;
 
 public class Day2 {
 
-    private static final List<Character> input = stringToCharList(loadInput("input/input2").getFirst());
+    private static final List<Character> INPUT = stringToCharList(loadInput("input/input2").getFirst());
     private static final char INITIAL_COLOR = 'r';
     private static final Map<Character, Integer> COLOR_POSITIONS = Map.of(
         'r', 0,
@@ -20,11 +20,11 @@ public class Day2 {
     );
 
     public static String solveFirstProblem() {
-        return solve(input);
+        return solve(INPUT);
     }
 
     public static String solveSecondProblem() {
-        List<Character> rearrangedInput = rearrangeColorWaypoints(countColorOccurrences(input));
+        List<Character> rearrangedInput = rearrangeColorWaypoints(countColorOccurrences(INPUT));
         return solve(rearrangedInput);
     }
 

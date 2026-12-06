@@ -16,7 +16,11 @@ class Main {
 //        logTimedResult("2.2", Day2::solveSecondProblem);
 
         // Day three
-        logTimedResult("3.1", Day3::solveFirstProblem);
-        logTimedResult("3.2", Day3::solveSecondProblem);
+//        logTimedResult("3.1", Day3::solveFirstProblem);
+//        logTimedResult("3.2", Day3::solveSecondProblem);
+
+        // Day four
+        logTimedResult("4.1", Day4::solveFirstProblem);
+//        logTimedResult("4.2", Day4::solveSecondProblem);
     }
 }

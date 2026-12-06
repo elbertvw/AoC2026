@@ -9,10 +9,10 @@ import static nl.elbertvw.aoc.util.InputLoader.loadInput;
 
 public class Day1 {
 
-    private static final List<String> input = loadInput("input/input1");
+    private static final List<String> INPUT = loadInput("input/input1");
 
     public static String solveFirstProblem() {
-        Map<String, Long> groupedByCount = input.stream()
+        Map<String, Long> groupedByCount = INPUT.stream()
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
         int result = groupedByCount.entrySet().stream()
@@ -26,7 +26,7 @@ public class Day1 {
     }
 
     public static String solveSecondProblem() {
-        Map<String, Long> groupedByCount = input.stream()
+        Map<String, Long> groupedByCount = INPUT.stream()
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
         int result = groupedByCount.entrySet().stream()
