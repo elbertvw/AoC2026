@@ -1,6 +1,9 @@
 package nl.elbertvw.aoc.solution;
 
 import java.nio.CharBuffer;
+import java.util.Arrays;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static nl.elbertvw.aoc.util.InputLoader.loadInput;
@@ -20,7 +23,12 @@ public class Day4 {
     }
 
     public static String solveSecondProblem() {
-        return "";
+        char[] inputAsSingleBarcode = Arrays.stream(INPUT)
+                .map(String::new)
+                .collect(Collectors.joining(""))
+                .toCharArray();
+
+        return "" + findMinimalInstructionLength(inputAsSingleBarcode);
     }
 
     private static int findMinimalInstructionLength(char[] barcode) {
