@@ -9,9 +9,9 @@ import static nl.elbertvw.aoc.util.InputLoader.loadInput;
 
 public class Day1 {
 
-    public static String solveFirstProblem() {
-        List<String> input = loadInput("input/input1");
+    private static final List<String> input = loadInput("input/input1");
 
+    public static String solveFirstProblem() {
         Map<String, Long> groupedByCount = input.stream()
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
@@ -26,8 +26,6 @@ public class Day1 {
     }
 
     public static String solveSecondProblem() {
-        List<String> input = loadInput("input/input1");
-
         Map<String, Long> groupedByCount = input.stream()
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 

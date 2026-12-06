@@ -8,49 +8,42 @@ import java.util.List;
 
 import static nl.elbertvw.aoc.util.InputLoader.loadInput;
 
+// TODO refactor this into something which not only works, but also doesn't suck
+
 public class Day3 {
+
+    private static final char[][] input = loadInput("input/input3")
+            .stream().map(String::toCharArray)
+            .toArray(char[][]::new);
+    private static final int len = input.length;
 
     private static final char GROUND = '.';
 
-    // TODO refactor this into something which not only works, but also doesn't suck
-
     public static String solveFirstProblem() {
-        List<String> input = loadInput("input/input3");
         List<Rectangle.Double> squares = new ArrayList<>();
 
-        int maxSideLength = input.getFirst().length();
-
-        for (int topY = 0; topY < input.size(); topY++) {
-            String line = input.get(topY);
-            char[] charArray = line.toCharArray();
-
-            /*
-             * Whenever a tree is encountered, we should only check to the right and below. Processing of earlier lines will
-             * already have picked up the squares of which this coord would form a bottom left or bottom right corner. And
-             * checking earlier x-coords to the left on this same line will already have picked up those squares for which this
-             * coordinate forms the top right corner.
-             */
-            for (int leftX = 0; leftX < maxSideLength; leftX++) {
+        for (int topY = 0; topY < len; topY++) {
+            for (int leftX = 0; leftX < len; leftX++) {
                 // Top left corner check.
-                char leftChar = charArray[leftX];
+                char leftChar = input[topY][leftX];
                 if (leftChar == GROUND) continue;
 
                 // Check to the right of the leftX char.
-                for (int rightX = leftX + 1; rightX < maxSideLength; rightX++) {
+                for (int rightX = leftX + 1; rightX < len; rightX++) {
                     // Top right corner check.
-                    char rightChar = charArray[rightX];
+                    char rightChar = input[topY][rightX];
                     if (rightChar == GROUND) continue;
 
                     int sideLength = rightX - leftX;
                     int bottomY = topY + sideLength;
-                    if (bottomY >= maxSideLength) continue;
+                    if (bottomY >= len) continue;
 
                     // Bottom left corner check.
-                    char bottomLeftChar = input.get(bottomY).charAt(leftX);
+                    char bottomLeftChar = input[bottomY][leftX];
                     if (bottomLeftChar == GROUND) continue;
 
                     // Bottom right corner check.
-                    char bottomRightChar = input.get(bottomY).charAt(rightX);
+                    char bottomRightChar = input[bottomY][rightX];
                     if (bottomRightChar == GROUND) continue;
 
                     // If we've reached this point, all corners of the square contain a tree.
@@ -63,27 +56,27 @@ public class Day3 {
     }
 
     public static String solveSecondProblem() {
-        List<String> input = loadInput("input/input3");
         List<Square> squares = new ArrayList<>();
 
-        int inputSize = input.size();
-        for (int i = 0; i < inputSize; i++) { // iterate y
-            String line = input.get(i);
-            char[] charArray = line.toCharArray();
+        // We need to touch every x and y on every line, so start iterating through the Y-axis, the lines
+        for (int currentY = 0; currentY < len; currentY++) {
 
-            for (int j = 0; j < inputSize; j++) { // iterate x; first coord to start finding squares with
-                char leftChar = charArray[j];
+            // Iterate through each x of each line; compare each coord with following coords top-left to bottom-right
+            for (int currentX = 0; currentX < len; currentX++) {
+                char leftChar = input[currentY][currentX];
                 if (leftChar == GROUND) continue;
 
-                for (int k = i; k < inputSize; k++) { // for this coord, iterate each y
-                    char[] checkLineCharArray = input.get(k).toCharArray();
-                    int startX = (k == i) ? j + 1 : 0;
-                    for (int l = startX; l < inputSize; l++) { // ... and iterate x again, to find coords to compare to
-                        char candidate = checkLineCharArray[l];
-                        if (candidate == GROUND) continue;
+                // Start iterating through all Y-lines following the current coord
+                for (int toCheckY = currentY; toCheckY < len; toCheckY++) {
+                    int toCheckXStart = (toCheckY == currentY) ? currentX + 1 : 0;
 
-                        // given line from first to second found corners
-                        Line2D.Double firstToSecond = new Line2D.Double(j, i, l, k);
+                    // ... and for each of those lines, check each x.
+                    for (int toCheckX = toCheckXStart; toCheckX < len; toCheckX++) {
+                        char toCheckChar = input[toCheckY][toCheckX];
+                        if (toCheckChar == GROUND) continue;
+
+                        // Given line from first to second found corners, check all corners of the potential square
+                        Line2D.Double firstToSecond = new Line2D.Double(currentX, currentY, toCheckX, toCheckY);
                         double baseLineAngle = findLineAngle(firstToSecond);
                         double baseLineLength = findLineLength(firstToSecond);
 
@@ -93,11 +86,13 @@ public class Day3 {
                         // find third corner
                         Line2D.Double firstToThird = findPerpendicularLine(firstToSecond);
                         Point2D thirdCorner = firstToThird.getP2();
-                        if (coordIsOutOfBounds(thirdCorner, inputSize) || coordHasNoTree(thirdCorner, input)) continue;
+                        if (coordIsOutOfBounds(thirdCorner) || coordHasNoTree(thirdCorner)) continue;
 
                         // find fourth corner
                         Point2D fourthCorner = findEndOfLine(thirdCorner, baseLineLength, baseLineAngle);
-                        if (coordIsOutOfBounds(fourthCorner, inputSize) || coordHasNoTree(fourthCorner, input)) continue;
+                        if (coordIsOutOfBounds(fourthCorner) || coordHasNoTree(fourthCorner)) continue;
+
+                        // add square
                         Square newSquare = new Square(firstCorner, secondCorner, thirdCorner, fourthCorner);
                         if (!isDuplicateSquare(squares, newSquare)) squares.add(newSquare);
                     }
@@ -114,14 +109,14 @@ public class Day3 {
         double baseAngleRadians = findLineAngle(line);
 
         // to review. I think I may have inverted this, due to the fact that 0,0 is top left and the y axis increases "downward"
+        // in any case it could be prettier and better explained
         boolean rotateClockwise = !(baseAngleRadians <= Math.PI / 2 && baseAngleRadians > 0);
         double targetAngleRadians = baseAngleRadians + (rotateClockwise ? Math.PI / 2 : -Math.PI / 2);
 
-        Line2D.Double result = new Line2D.Double(
+        return new Line2D.Double(
                 line.getP1(),
                 findEndOfLine(line.getP1(), length, targetAngleRadians)
         );
-        return result;
     }
 
     private static Point2D.Double findEndOfLine(Point2D startingPoint, double length, double angle) {
@@ -132,25 +127,23 @@ public class Day3 {
     }
 
     private static double findLineLength(Line2D.Double line) {
-        int deltaX = (int) (line.getP2().getX() - line.getP1().getX());
-        int deltaY = (int) (line.getP2().getY() - line.getP1().getY());
-
+        double deltaX = line.getP2().getX() - line.getP1().getX();
+        double deltaY = line.getP2().getY() - line.getP1().getY();
         return Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2));
     }
 
     private static double findLineAngle(Line2D.Double line) {
-        int deltaX = (int) (line.getP2().getX() - line.getP1().getX());
-        int deltaY = (int) (line.getP2().getY() - line.getP1().getY());
+        double deltaX = line.getP2().getX() - line.getP1().getX();
+        double deltaY = line.getP2().getY() - line.getP1().getY();
         return Math.atan2(deltaX, deltaY);
     }
 
-    private static boolean coordIsOutOfBounds(Point2D point, int limit) {
-        return point.getX() < 0 || point.getX() >= limit || point.getY() < 0 || point.getY() >= limit;
+    private static boolean coordIsOutOfBounds(Point2D point) {
+        return point.getX() < 0 || point.getX() >= len || point.getY() < 0 || point.getY() >= len;
     }
 
-    private static boolean coordHasNoTree(Point2D coord, List<String> input) {
-        return input.get((int) coord.getY())
-                .toCharArray()[(int) coord.getX()] == GROUND;
+    private static boolean coordHasNoTree(Point2D coord) {
+        return input[(int) coord.getY()][(int) coord.getX()] == GROUND;
     }
 
     private static boolean isDuplicateSquare(List<Square> foundSquares, Square candidate) {
