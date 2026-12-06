@@ -2,7 +2,6 @@ package nl.elbertvw.aoc.solution;
 
 import java.nio.CharBuffer;
 import java.util.Arrays;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -33,25 +32,25 @@ public class Day4 {
 
     private static int findMinimalInstructionLength(char[] barcode) {
         // Nr. of distinct non-wildcard chars is the hypothetical min. length; collisions may mean actual min. is higher
-        int minLengthToCheck = (int) CharBuffer.wrap(barcode).chars()
+        int hypotheticalMinimumLength = (int) CharBuffer.wrap(barcode).chars()
                 .filter(it -> it != WILDCARD) // we only want distinct known elements
                 .distinct()
                 .count();
-        if (minLengthToCheck == 0) return 1; // all wildcards
+        if (hypotheticalMinimumLength == 0) return 1; // all wildcards
 
         // Check for minimum length which causes no collisions
-        int lengthOfMinimumCode = barcode.length; // pessimistic base assumption
-        for (int candidateLength = minLengthToCheck; candidateLength < barcode.length; candidateLength++) {
-            if (!intervalCausesCollisions(barcode, candidateLength)) {
-                lengthOfMinimumCode = candidateLength;
+        int minimalLengthWithoutCollisions = barcode.length; // pessimistic base assumption: no shorter pattern possible
+        for (int candidateLength = hypotheticalMinimumLength; candidateLength < barcode.length; candidateLength++) {
+            if (!intervalCausesCollision(barcode, candidateLength)) {
+                minimalLengthWithoutCollisions = candidateLength;
                 break;
             }
         }
 
-        return lengthOfMinimumCode;
+        return minimalLengthWithoutCollisions;
     }
 
-    private static boolean intervalCausesCollisions(char[] barcode, int interval) {
+    private static boolean intervalCausesCollision(char[] barcode, int interval) {
         for (int i = 0; i < barcode.length; i++) {
             char toCheckAgainst = barcode[i];
             for (int j = i + interval; j < barcode.length; j += interval) {
