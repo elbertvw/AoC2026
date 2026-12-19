@@ -16,7 +16,6 @@ public class Day3 {
             .stream().map(String::toCharArray)
             .toArray(char[][]::new);
     private static final int LEN = INPUT.length;
-
     private static final char GROUND = '.';
 
     public static String solveFirstProblem() {
