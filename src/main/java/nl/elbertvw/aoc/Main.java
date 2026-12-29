@@ -22,9 +22,37 @@ class Main {
 //        // Day four
 //        logTimedResult("4.1", Day4::solveFirstProblem);
 //        logTimedResult("4.2", Day4::solveSecondProblem);
+//
+//        // Day five
+//        logTimedResult("5.1", Day5::solveFirstProblem);
+//        logTimedResult("5.2", Day5::solveSecondProblem); TODO
 
-        // Day five
-        logTimedResult("5.1", Day5::solveFirstProblem);
-        logTimedResult("5.2", Day5::solveSecondProblem);
+        // Day six
+        logTimedResult("6.1", Day6::solveFirstProblem);
+//        logTimedResult("6.2", Day6::solveSecondProblem); TODO
+//
+//        // Day seven
+//        logTimedResult("7.1", Day7::solveFirstProblem); TODO
+//        logTimedResult("7.2", Day7::solveSecondProblem); TODO
+//
+//        // Day eight
+//        logTimedResult("8.1", Day8::solveFirstProblem); TODO
+//        logTimedResult("8.2", Day8::solveSecondProblem); TODO
+//
+//        // Day nine
+//        logTimedResult("9.1", Day9::solveFirstProblem); TODO
+//        logTimedResult("9.2", Day9::solveSecondProblem); TODO
+//
+//        // Day ten
+//        logTimedResult("10.1", Day10::solveFirstProblem); TODO
+//        logTimedResult("10.2", Day10::solveSecondProblem); TODO
+//
+//        // Day eleven
+//        logTimedResult("11.1", Day11::solveFirstProblem); TODO
+//        logTimedResult("11.2", Day11::solveSecondProblem); TODO
+//
+//        // Day twelve
+//        logTimedResult("12.1", Day12::solveFirstProblem); TODO
+//        logTimedResult("12.2", Day12::solveSecondProblem); TODO
     }
 }
